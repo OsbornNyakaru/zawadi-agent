@@ -25,7 +25,10 @@ def draft_proposal(
 ) -> dict:
     """Draft a freelance proposal for a client."""
 
-    _ensure_positive_int(budget_kes, "budget_kes")
+    try:
+        _ensure_positive_int(budget_kes, "budget_kes")
+    except ValueError as exc:
+        return {"status": "error", "message": str(exc)}
 
     proposal = (
         f"Hi {client_name},\n\n"
@@ -93,14 +96,17 @@ def create_market_analysis_doc(
 ) -> dict:
     """Generate a market analysis .docx file for Zawadi."""
 
-    for field_name, value in (
-        ("current_market_price_low", current_market_price_low),
-        ("current_market_price_high", current_market_price_high),
-        ("proposed_price", proposed_price),
-        ("projected_monthly_clients", projected_monthly_clients),
-        ("projected_annual_revenue", projected_annual_revenue),
-    ):
-        _ensure_positive_int(value, field_name)
+    try:
+        for field_name, value in (
+            ("current_market_price_low", current_market_price_low),
+            ("current_market_price_high", current_market_price_high),
+            ("proposed_price", proposed_price),
+            ("projected_monthly_clients", projected_monthly_clients),
+            ("projected_annual_revenue", projected_annual_revenue),
+        ):
+            _ensure_positive_int(value, field_name)
+    except ValueError as exc:
+        return {"status": "error", "message": str(exc)}
 
     if current_market_price_high < current_market_price_low:
         return {

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zawadi-agent"
+version = "0.1.0"
+description = "An ADK project that turns client briefs into proposals, market reports, and approved emails."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ddgs",
+    "google-adk",
+    "python-docx",
+    "python-dotenv",
+]
+
+[tool.setuptools.packages.find]
+include = ["zawadi_agent*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
